@@ -1,0 +1,127 @@
+*vk.txt*  VK (VimKombat) - Puzzle Fighter-style MK I & II Arena for Vim
+
+==============================================================================
+CONTENTS                                                        *vk-contents*
+
+  1. Introduction ............................ |vk-intro|
+  2. Roster (MK I & MK II) ................... |vk-roster|
+  3. Commands ................................ |vk-commands|
+  4. Vim Complexity & Move Tiers ............. |vk-moves|
+  5. Fatalities, Cooldown & Chill AI ......... |vk-balance|
+  6. Horizontal Window Behavior .............. |vk-window|
+  7. Configuration ........................... |vk-config|
+
+==============================================================================
+1. INTRODUCTION                                                    *vk-intro*
+
+VK (VimKombat) brings a Super Puzzle Fighter-inspired Mortal Kombat I & II
+coding arena into a horizontal Vim split at the bottom of your screen. All 14
+playable warriors from MK I and MK II battle with multi-color chibi pixel
+sprites, signature projectiles, and choreographed end-of-fight Fatalities —
+reacting dynamically to your Vim command complexity and typing intensity.
+
+==============================================================================
+2. ROSTER (MK I & MK II)                                          *vk-roster*
+
+Mortal Kombat I (7):
+  `subzero`     SUB-ZERO   — Ice Ball / Ice Slide / Absolute Zero Shatter!
+  `scorpion`    SCORPION   — Get Over Here! / Hellfire / Toasty! Hellfire!
+  `liukang`     LIU KANG   — Dragon Fireball / Bicycle Kick / Dragon Fire!
+  `raiden`      RAIDEN     — Lightning Bolt / Electric Fly / Electrocution!
+  `johnnycage`  J. CAGE    — Green Forceball / Shadow Kick / Mega Uppercut!
+  `sonya`       SONYA      — Energy Rings / Bicycle Kick / Kiss of Death!
+  `kano`        KANO       — Knife Throw / Cannonball / Cyber Eye Laser!
+
+Mortal Kombat II (7):
+  `kunglao`     KUNG LAO   — Razor Hat Throw / Cyclone Spin / Hat Slice!
+  `kitana`      KITANA     — Steel Fan Throw / Fan Lift / Royal Tempest!
+  `mileena`     MILEENA    — Sai Blast / Teleport Kick / Sai Barrage!
+  `jax`         JAX        — Energy Wave / Ground Pound / Titan Shatter!
+  `baraka`      BARAKA     — Blade Spark / Chop Chop / Decimation!
+  `reptile`     REPTILE    — Acid Spit / Force Ball / Zaterran Acid Melt!
+  `shangtsung`  S. TSUNG   — Flaming Skull / Triple Skulls / Soul Steal!
+
+==============================================================================
+3. COMMANDS                                                     *vk-commands*
+
+:VKOpen                                                             *:VKOpen*
+        Open the horizontal VK (VimKombat) arena at the bottom without
+        stealing cursor focus.
+
+:VKClose                                                           *:VKClose*
+        Hide the VK arena window (progress & win counts persist).
+
+:VKToggle                                                         *:VKToggle*
+        Toggle the VK arena open or closed.
+
+:VKFighter [name]                                                *:VKFighter*
+        Pick a fighter from the 14-warrior MK I & II roster (tab-completed),
+        or omit `[name]` to cycle to the next warrior.
+
+:VKOpponent [name|random]                                       *:VKOpponent*
+        Pick a fixed rival or `'random'` for rotating Arcade Ladder matches.
+
+:VKRoster                                                         *:VKRoster*
+        Display all 14 MK I & II fighters, their Fatalities, and win totals.
+
+:VKStatus                                                         *:VKStatus*
+        Print match HP, win totals, Fatalities, streaks, combos, and stats.
+
+:VKProfile [name]                                                *:VKProfile*
+        List or switch/create saved profiles.
+
+:VKReset[!]                                                        *:VKReset*
+        Reset win scoreboard and restart Round 1 (`!` skips confirmation).
+
+==============================================================================
+4. VIM COMPLEXITY & MOVE TIERS                                     *vk-moves*
+
+  Tier 1 (Basic)     `h`/`j`/`k`/`l` single-cell moves -> Punch / Kick
+                     (strict anti-spam cooldown!)
+  Tier 2 (Combo)     Word motions (`w`/`b`/`e`/`$`), normal edits, coding
+                     -> Heavy Uppercut / Combo Strike
+  Tier 3 (Special 1) Big jumps (`gg`/`G`/`{`/`}`/`Ctrl-D`), `Ctrl-W`,
+                     operators (`y`/`d`/`c`), code bursts -> Signature Special 1
+  Tier 4 (Special 2) Ex commands (`:vsplit`, `:make`), rapid coding -> Special 2
+  Tier 5 (Super)     Complex Ex commands (`:s///`, `:g//`, ranges/pipes),
+                     `:w` saves after edits, or 100% Super -> SUPER FINISHER!
+
+==============================================================================
+5. FATALITIES, COOLDOWN & CHILL AI                               *vk-balance*
+
+- Spamming `h`/`j`/`k`/`l` or holding a single key drops quickly (`100% ->
+  35% -> 0%`) and gets **BLOCKED** by the opponent until the cooldown clears
+  (`g:vk_basic_cooldown_sec`, default 6s) or you use real Vim motions/code.
+- The AI opponent defaults to `'normal'` aggression — balanced so active Vim
+  coding gives you the edge, while idling or spamming blocked moves lets the
+  AI pressure you, win rounds, and perform its Fatality on you.
+- Every K.O. triggers `FINISH HIM!` followed by the winner's bespoke 3-act
+  **FATALITY**, then automatically rotates into the next round with persistent
+  win tracking at the bottom.
+
+==============================================================================
+6. HORIZONTAL WINDOW BEHAVIOR                                     *vk-window*
+
+VK defaults to `botright split` with `winfixheight` locked so splits/events
+never bloat the arena height, and enforces a horizontal-only layout via
+`winlayout()` (`g:vk_force_horizontal`). Top/bottom docking (`<C-w>K`/`J`)
+and manual height resizing (`<C-w>+`/`-`) are supported while vertical splits
+(`<C-w>H`/`L`) are blocked or snapped back horizontally.
+
+==============================================================================
+7. CONFIGURATION                                                  *vk-config*
+
+`g:vk_player_fighter`        (default: `'subzero'`)  — any of the 14 fighters
+`g:vk_ai_fighter`            (default: `'random'`)   — `'random'` or fighter ID
+`g:vk_auto_open`             (default: `0`)          — auto-open on Vim start
+`g:vk_window_height`         (default: `13`)         — initial horizontal rows
+`g:vk_force_horizontal`      (default: `1`)          — disallow vertical splits
+`g:vk_tick_ms`               (default: `120`)        — smooth animation frame ms
+`g:vk_basic_cooldown_sec`    (default: `6`)          — basic punch/kick cooldown
+`g:vk_special_cooldown_sec`  (default: `4`)          — per-special cooldown
+`g:vk_super_cooldown_sec`    (default: `8`)          — super finisher cooldown
+`g:vk_ai_aggression`         (default: `'normal'`)   — `'chill'|'normal'|'spicy'`
+`g:vk_use_colors`            (default: `1`)          — multi-color textprop art
+`g:vk_profile`               (default: `'default'`)  — persistent profile name
+
+vim:tw=78:ts=8:ft=help:norl:
