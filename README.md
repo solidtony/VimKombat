@@ -1,6 +1,6 @@
-# VK (VimKombat) — Puzzle Fighter-Style MK I & II Arena for Vim
+# VK (VimKombat) — Kombat Arena for Vim
 
-A native Vim plugin that puts all **14 classic Mortal Kombat I & II warriors** in a Super Puzzle Fighter-style horizontal arcade arena at the bottom of Vim — fighting smoothly in real time based on the complexity of your Vim commands and how aggressively you code.
+A native Vim plugin that puts all **14 classic Mortal Kombat I & II warriors** in a horizontal arcade arena at the bottom of Vim — fighting smoothly in real time based on the complexity of your Vim commands and how aggressively you code.
 
 ## Roster (All 14 MKI & MKII Playable Warriors)
 
@@ -9,7 +9,7 @@ A native Vim plugin that puts all **14 classic Mortal Kombat I & II warriors** i
 | **Mortal Kombat I (7)** | `subzero`, `scorpion`, `liukang`, `raiden`, `johnnycage`, `sonya`, `kano` |
 | **Mortal Kombat II (7)** | `kunglao`, `kitana`, `mileena`, `jax`, `baraka`, `reptile`, `shangtsung` |
 
-Each warrior features a **distinct Puzzle Fighter chibi head** (ninja hoods, Raiden's conical hat, Kung Lao's razor hat, Johnny Cage's sunglasses, Kano's glowing red cyber eye, Sonya's ponytail, Liu Kang's Shaolin headband, Jax's flattop, Baraka's Tarkatan grin, Shang Tsung's sorcerer topknot), a **custom multi-color palette** via Vim `+textprop`, signature projectiles/VFX, and a **unique 3-act Fatality** at the end of every fight!
+Each warrior features a **distinct chibi head** (ninja hoods, Raiden's conical hat, Kung Lao's razor hat, Johnny Cage's sunglasses, Kano's glowing red cyber eye, Sonya's ponytail, Liu Kang's Shaolin headband, Jax's flattop, Baraka's Tarkatan grin, Shang Tsung's sorcerer topknot), a **custom multi-color palette** via Vim `+textprop`, signature projectiles/VFX, and a **unique 3-act Fatality** at the end of every fight!
 
 ## Features
 
